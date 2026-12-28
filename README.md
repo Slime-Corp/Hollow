@@ -16,7 +16,8 @@ applications and websites. It runs only on Yuna, the owner's compositor, and dra
 motion of the most refined current interfaces, at 240 Hz, and at doing nothing at rest but what the
 owner sees change.
 
-Its code starts once what its first stage needs from uwui exists ([`docs/needs.md`](docs/needs.md)).
+Its code starts once what its first stage needs from uwui exists, and the owner opens that stage
+([`docs/PLAN.md`](docs/PLAN.md#what-opens-stage-1)).
 Until then it is its design.
 
 ## Read next

@@ -26,7 +26,8 @@ second to the first.
 | Its executor, and the channels through which other threads change the interface, which the services thread uses ([ADR-0018](adr/0018-system-services-on-a-thread-of-their-own.md)) | Not built: uwui's Stage 1, not begun |
 
 And [`needs.md`](needs.md) read again against what Yuna and uwui have taken. What opens Stages 2 and 3 is in ADR-0017.
-All that Stage 2 takes from uwui, and uwui's part of Stage 3, comes after uwui's 1.0 ([`needs.md`](needs.md#uwui)).
+The surfaces that they need of uwui, on the layer shell and the session lock, come after its 1.0
+([`needs.md`](needs.md#uwui)).
 
 ## What Stage 1's framing session settles
 
@@ -51,9 +52,13 @@ All that Stage 2 takes from uwui, and uwui's part of Stage 3, comes after uwui's
 
 ### Stage 1's first milestone
 
-Its first page of rules, with `scripts/rules.py` ([rules](rules/README.md)); how to build and test, in
+Its first page of rules, with `scripts/rules.py` run by `scripts/check.sh` ([rules](rules/README.md)); how to build and test, in
 `CONTRIBUTING.md`; a script that runs the tests headless, with private session and system buses; the list of Hollow's
 contracts.
+
+## Decided since the ADRs
+
+Nothing yet. A decision taken before there is code is written here, with why and what was refused.
 
 ## Debt
 
@@ -79,7 +84,7 @@ Each item with what pays it.
 
 ## Ideas
 
-- **Room for an assistant**, whose surfaces on the desktop would be Hollow's: its bar, its marks over a window, the leaves
+- **Room for an assistant**, whose surfaces on the desktop are Hollow's by the owner's decision of 2026-12-26: its bar, its marks over a window, the leaves
   given to it and the questions before an act ([#2](https://github.com/Slime-Corp/Hollow/issues/2)). Nothing is asked yet.
 - **The theme engine early**: it needs nothing from uwui and could replace Amane's theme scripts as its first real use.
   The owner preferred to wait ([ADR-0002](adr/0002-uwui-and-no-code-before-its-first-stage.md)).

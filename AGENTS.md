@@ -20,7 +20,8 @@ repository is lost.
 
 - [`docs/PLAN.md`](docs/PLAN.md): what to do now, what opens the next stage, the known debt.
 - [`docs/adr/`](docs/adr/README.md): the decisions. Its table names, for each topic, the ADRs that rule: read them before
-  you touch the topic. No ADR is added: a new decision goes on a [page of rules](docs/rules/README.md).
+  you touch the topic. No ADR is added: a new decision goes on a [page of rules](docs/rules/README.md), or in the PLAN
+  until there is code.
 - [`docs/needs.md`](docs/needs.md): what Hollow asks of Yuna and uwui, and where each need stands.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the parts and the flows.
 - To plan, or before a decision: [`docs/ROADMAP.md`](docs/ROADMAP.md), the direction, the stages, the quality bar with
@@ -83,7 +84,8 @@ They bind the code to come; the ADRs that they link give each in full.
   evidence and what stays unverified are written in the ROADMAP's quality bar.
 - `docs/PLAN.md` gives the new status, and every document that the change makes wrong is corrected in it and reread as a
   newcomer would: anyone must understand Hollow from the repository alone.
-- Every decision that a newcomer would question is written on its topic's page of rules, with what was refused.
+- Every decision that a newcomer would question is written on its topic's page of rules, or in the PLAN until there is
+  code, with what was refused.
 - What was not verified is said, and why.
 
 ## Stop and ask

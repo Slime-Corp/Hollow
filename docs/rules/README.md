@@ -1,16 +1,16 @@
 # The rules in force
 
 One page for each topic: what a change must respect, why, and what was refused. A decision is written here and nowhere
-else; Git keeps what a page said before.
+else, but for [one taken before there is code](#changing-a-rule); Git keeps what a page said before.
 
 **There is no page yet**: a page names the files that it concerns, and Hollow has no code. Until a topic has its page,
 the [older records of decisions](../adr/README.md#topics-without-a-page), the ADRs, rule it: that table names them. The
 milestone that first touches a topic writes its page from them, then takes its row out of the table; where the page
 covers a part of the topic, the row stays, less that part. They are never all written at once.
 
-The first page brings `scripts/rules.py` and its tests, from the template of the owner's project method, and
-`scripts/check.sh` runs them: the script checks the pages' form and the files that they cite, and names the pages that
-concern a file. `scripts/check.sh` refuses a page until then.
+`scripts/check.sh` refuses a page for now. The first one brings `scripts/rules.py` and its tests, from the template of the
+owner's project method, and runs them there in the place of that refusal: the script checks the pages' form and the files
+that they cite, and names the pages that concern a file.
 
 ## Changing a rule
 
@@ -20,8 +20,8 @@ concern a file. `scripts/check.sh` refuses a page until then.
   reason, told in the report or the pull request.
 - **A rule read in an ADR carries no `(owner)`.** The owner decided those on what Hollow does and how it looks, on its
   architecture, formats, platforms and dependencies, on security and on privacy: ask before changing one.
-- **A decision whose topic has no page yet** starts the page. Until there is code, it is written in the
-  [PLAN](../PLAN.md), under the stage that builds it, whose milestone moves it to its page.
+- **A decision whose topic has no page yet** starts the page. Until there is code, it is written in the PLAN, under
+  [*Decided since the ADRs*](../PLAN.md#decided-since-the-adrs), and the milestone that builds it moves it to its page.
 - **Two rules that contradict each other**: the later is right when that is plain; else ask the owner.
 - **A rule that a type, a test, a lint or CI comes to hold** leaves the page, unless its reason must be kept.
 
