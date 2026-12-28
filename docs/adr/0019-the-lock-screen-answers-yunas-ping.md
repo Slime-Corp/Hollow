@@ -25,7 +25,7 @@ The owner chose, on 2026-11-17, to accept Yuna's need with one precision:
 - **`hollow` binds `xdg_wm_base` and answers Yuna's ping.**
 - **The answer comes from the thread that draws the lock screen**, never from a thread kept apart
   for it. That thread never waits on a disk, the network or D-Bus
-  ([`AGENTS.md`](../../AGENTS.md#architecture-rules)), so a lock screen that works always answers,
+  ([`AGENTS.md`](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/AGENTS.md#architecture-rules)), so a lock screen that works always answers,
   and one that is frozen does not.
 - **uwui's session-lock target answers the ping when it reads the connection's events**: the
   precision joins Hollow's need of that target ([`needs.md`](../needs.md#uwui), row 9).

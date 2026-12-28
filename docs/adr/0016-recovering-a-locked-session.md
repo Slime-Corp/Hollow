@@ -13,7 +13,7 @@ locked: "the compositor must not unlock the session in response. It is acceptabl
 to be permanently locked if this happens" (wayland-protocols 1.49,
 `staging/ext-session-lock/ext-session-lock-v1.xml`). What follows is the compositor's policy.
 
-What exists on 2026-11-17 ([audit](../audits/2026-11-17-architecture.md)):
+What exists on 2026-11-17 ([audit](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md)):
 
 - Yuna lets a new locker relieve a dead one, and only it unlocks (Yuna's ADR-0065). Its scene
   keeps every output locked, new ones included, and a crashed Yuna comes back locked (Yuna's

@@ -1,105 +1,85 @@
 # Plan
 
-This file says what is being worked on now: the milestones of the current stage, their status, how
-each one is checked, and the known debt. Direction beyond this stage is in
-[`ROADMAP.md`](ROADMAP.md); decisions are in [`adr/`](adr/README.md). A *stage* is a step of the
-roadmap; a *milestone* is a small, verifiable step of a stage.
+What is being worked on now, in one page: under 1,500 words. Direction is in [`ROADMAP.md`](ROADMAP.md), the decisions
+in [`adr/`](adr/README.md). A *stage* is a step of the roadmap; a *milestone* is a small, verifiable step of a stage.
 
-Every milestone ends with the definition of done in [`AGENTS.md`](../AGENTS.md#definition-of-done).
+## Now
 
-## Current
+**No milestone is open.** Hollow waits for uwui, by the owner's choice
+([ADR-0002](adr/0002-uwui-and-no-code-before-its-first-stage.md)), and the owner's present shell, Amane, serves
+meanwhile. A stage whose list is met is never opened by that alone: the owner opens it, weighed against uwui's needs then
+([ADR-0017](adr/0017-each-stage-opens-on-named-deliverables.md)). It then begins with a framing session of its own, which
+writes its milestones here.
 
-- The design session ran on 2026-11-14: [ADR-0001](adr/0001-what-hollow-is.md) to
-  [ADR-0015](adr/0015-what-hollow-asks-of-yuna-and-uwui.md), the [survey](survey.md), the
-  [rivals' figures](measurements.md), the roadmap and its bar.
-- Hollow waits for what its Stage 1 needs from uwui, by the owner's choice
-  ([ADR-0002](adr/0002-uwui-and-no-code-before-its-first-stage.md),
-  [ADR-0017](adr/0017-each-stage-opens-on-named-deliverables.md)). No milestone is open.
-- Its needs were sent to Yuna's and SlimeEngine's sessions on 2026-11-14; Yuna has planned all of
-  rows 1 to 18 but row 13 ([`needs.md`](needs.md)).
-- An [audit of the architecture](audits/2026-11-17-architecture.md) on 2026-11-17:
-  [ADR-0016](adr/0016-recovering-a-locked-session.md) and
-  [ADR-0017](adr/0017-each-stage-opens-on-named-deliverables.md) and
-  [ADR-0018](adr/0018-system-services-on-a-thread-of-their-own.md) decided; its open findings are
-  in the known debt below.
-- Sent on 2026-11-17 to Yuna's and SlimeEngine's sessions: Yuna's rows 14 to 18 of
-  [`needs.md`](needs.md); uwui's rows 10 and 11, the withdrawal of uwui's row 1, and the request
-  that uwui name a stage for each of Hollow's rows.
-- On 2026-11-17 the owner asked for a design session, ahead of Stage 1's, to settle the audit's
-  findings 11, 3 with 8, 5, 7 and 10, in that order. It built nothing, and ended on 2026-11-18
-  with [ADR-0020](adr/0020-hollows-rules-aligned-with-the-method.md) to
-  [ADR-0025](adr/0025-the-notification-portal-served-by-hollow.md) (*Design of the audit's
-  findings* below). The services thread's prototype stays for Stage 1's design.
-- To send to Yuna's session, through the owner: rows 19 to 22 of [`needs.md`](needs.md#yuna) and
-  the precision of row 8, approved by the owner on 2026-11-18.
-- Next: when Stage 1's deliverables exist and the owner opens it, Stage 1's design session plans
-  its milestones here. Rust 1.100 is the first toolchain candidate to validate
-  ([ADR-0026](adr/0026-the-first-rust-toolchain.md)).
+To send to Yuna's session, through the owner, who approved them on 2026-11-18: rows 19 to 22 of
+[`needs.md`](needs.md#yuna) and the precision of its row 8. Yuna's list did not hold them on 2026-12-28.
 
-## Design of the audit's findings
+## What opens Stage 1
 
-Asked by the owner on 2026-11-17, before Stage 1 opens; done on 2026-11-18. Each decision was put
-to the owner, challenged first where it touched the architecture, then recorded in an ADR.
+The core without drawing. Read on 2026-12-28 in uwui's and SlimeEngine's repositories; uwui's code is moving from the
+second to the first.
 
-| Finding | Topic | Status |
-|---|---|---|
-| 11 | Hollow's rules aligned with the method | Decided: [ADR-0020](adr/0020-hollows-rules-aligned-with-the-method.md) |
-| 3, 8 | A table of failures; launched applications in units of their own | Decided: [ADR-0021](adr/0021-what-survives-a-failure-of-hollow.md) |
-| 5 | What rest allows | Decided: [ADR-0022](adr/0022-what-rest-allows.md) |
-| 7 | The state file after a rollback; a theme switch as a transaction | Decided: [ADR-0023](adr/0023-formats-across-versions.md), [ADR-0024](adr/0024-a-theme-switch-completed-after-any-interruption.md) |
-| 10 | The Notification portal | Decided: [ADR-0025](adr/0025-the-notification-portal-served-by-hollow.md) |
+| Deliverable of uwui's | Where it stands |
+|---|---|
+| Its KDL reader | Built: `uwui-kdl` |
+| Its core for agents and its declared actions | Built: `uwui-agent`, `uwui-mcp` |
+| Its executor, and the channels through which other threads change the interface, which the services thread uses ([ADR-0018](adr/0018-system-services-on-a-thread-of-their-own.md)) | Not built: uwui's Stage 1, not begun |
 
-## Status
+And [`needs.md`](needs.md) read again against what Yuna and uwui have taken. What opens Stages 2 and 3 is in ADR-0017.
+All that Stage 2 takes from uwui, and uwui's part of Stage 3, comes after uwui's 1.0 ([`needs.md`](needs.md#uwui)).
 
-| Milestone | Goal | Status |
-|---|---|---|
-| Design | The decisions, the bar and the needs, before any code | Done (2026-11-14) |
+## What Stage 1's framing session settles
 
-## Before Stage 1 opens
+- **For the owner: uwui freezes its core before Hollow's surfaces exist.** ADR-0017 is to be proposed again in that case,
+  since a misfit would then cost a change to a stable API. What lessens it: uwui's 1.0 freezes its core alone; its
+  hosts, where a layer or a lock surface would live, keep versions of their own. To put to the owner before that freeze
+  if Stage 1 has not opened by then.
+- **A prototype, thrown away**, that confirms the services thread and chooses its runtime
+  ([ADR-0018](adr/0018-system-services-on-a-thread-of-their-own.md) says what it measures), and checks that the hang-up
+  watch, the thread that sees Yuna close the connection, sleeps at rest, and that a new start in place keeps the process
+  ([ADR-0021](adr/0021-what-survives-a-failure-of-hollow.md)).
+- **The services' limits**: the bounds of the messages between the two threads, where blocking work and child processes
+  run, how the services stop. To verify first: what zbus runs through `spawn_blocking`; whether uwui's executor takes
+  `Send` futures.
+- **Whether uwui's KDL reader keeps an unknown node's text**
+  ([ADR-0023](adr/0023-formats-across-versions.md)). It gives each node's place in the text it read, which should be
+  enough; read in its code, not tried.
+- **The Rust toolchain**: 1.100 is the first candidate ([ADR-0026](adr/0026-the-first-rust-toolchain.md)); 1.101 is out
+  since 2026-12-24.
+- **The facts under the decisions, checked again**: they are of November 2026, with their sources, in the
+  [survey](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/survey.md).
 
-Its deliverables ([ADR-0017](adr/0017-each-stage-opens-on-named-deliverables.md)); those of
-Stages 2 and 3 are in the same ADR.
+### Stage 1's first milestone
 
-- uwui's KDL reader, built at SlimeEngine's Stage 6d.
-- uwui's executor and its channels from other threads, in uwui's first stage, which the services
-  thread uses ([ADR-0018](adr/0018-system-services-on-a-thread-of-their-own.md)).
-- uwui's core for agents and its declared actions, at SlimeEngine's Stage 6d.
-- `needs.md` read again against what Yuna and uwui have taken.
+Its first page of rules, with `scripts/rules.py` ([rules](rules/README.md)); how to build and test, in
+`CONTRIBUTING.md`; a script that runs the tests headless, with private session and system buses; the list of Hollow's
+contracts.
 
-Stage 1's design session also settles the audit's findings due then (known debt below).
+## Debt
+
+Each item with what pays it.
+
+- **Stage 2's framing**: motion and input budgets checked on a GPU, apart from CI, which draws on the processor and
+  cannot show them; the launcher's first answer and its full result budgeted apart; the rivals measured again on the GPU
+  before Hollow's first figures ([what is known of them](ROADMAP.md#the-rivals-at-rest)).
+- **Before the first history is stored** (the clipboard's, the notifications'): its encryption, its key and what happens
+  while the keyring is locked, how long it is kept, how it is erased.
+- **Stage 3's framing**:
+  - how crashes are counted, and how Hollow tells a Yuna that stopped from one that ended its connection
+    ([ADR-0016](adr/0016-recovering-a-locked-session.md), [ADR-0021](adr/0021-what-survives-a-failure-of-hollow.md));
+  - who writes the login screen's folder, with which rights: a privilege flaw of another greeter came from there
+    (CVE-2026-25704);
+  - whether `hollow` refuses core dumps, which could hold a typed password or a decrypted history, and whether NixOS
+    keeps them by default;
+  - how network and pairing secrets are handled;
+  - what polkit's rules let a process ask of logind's unlocking of its own session.
+- **Before agents reach the owner's real Hollow**: an agent's identity cannot be proven on a socket of the same user, on
+  which the consent of [ADR-0009](adr/0009-shortcuts-commands-and-agents.md) rests.
+- The laptop and the Steam Deck are not measured.
 
 ## Ideas
 
-- **The theme engine early**: it needs nothing from uwui and could replace Amane's theme scripts
-  under Umbriel as its first real use. The owner preferred to wait
-  ([ADR-0002](adr/0002-uwui-and-no-code-before-its-first-stage.md)).
-
-## Known debt
-
-From the [audit of 2026-11-17](audits/2026-11-17-architecture.md), by what follows each:
-
-- **Stage 1's design session**:
-  - the prototype that confirms the services thread and chooses its runtime; the bounds of the
-    messages between the two threads, where blocking work runs, and how the services stop
-    ([ADR-0018](adr/0018-system-services-on-a-thread-of-their-own.md), finding 4); that the
-    hang-up watch sleeps at rest, and that a new start in place keeps the process
-    ([ADR-0021](adr/0021-what-survives-a-failure-of-hollow.md)); whether uwui's KDL reader keeps
-    an unknown node's text ([ADR-0023](adr/0023-formats-across-versions.md));
-  - findings 3, 5, 7 (the state file and the theme switch), 10 and 11 were moved ahead, to the
-    design session above.
-- **Stage 1's first milestone**: `CONTRIBUTING.md`, a headless script with private session and
-  system buses, the list of contracts (finding 12).
-- **Stage 2's design**: budgets checked on the GPU apart from CI's; the launcher's first answer and
-  full result budgeted apart (finding 9).
-- **Before the first history is stored**: its encryption, key, retention and erasure (finding 7).
-- **Stage 3's design**: how crashes are counted, and how Hollow tells a Yuna that stopped from one
-  that ended its connection ([ADR-0016](adr/0016-recovering-a-locked-session.md),
-  [ADR-0021](adr/0021-what-survives-a-failure-of-hollow.md)); who writes the greeter's folder,
-  with which rights (finding 7); whether
-  `hollow` refuses core dumps, and how network and pairing secrets are handled (finding 6).
-- The rivals' figures were measured with software rendering, which inflates the memory of
-  programs that draw with OpenGL or Qt Quick ([`measurements.md`](measurements.md)).
-- The laptop and the Steam Deck are not measured.
-
-Finished stages move to `history.md`, in a few lines each, so that this file holds the current
-stage only, under about 2,000 words.
+- **Room for an assistant**, whose surfaces on the desktop would be Hollow's: its bar, its marks over a window, the leaves
+  given to it and the questions before an act ([#2](https://github.com/Slime-Corp/Hollow/issues/2)). Nothing is asked yet.
+- **The theme engine early**: it needs nothing from uwui and could replace Amane's theme scripts as its first real use.
+  The owner preferred to wait ([ADR-0002](adr/0002-uwui-and-no-code-before-its-first-stage.md)).

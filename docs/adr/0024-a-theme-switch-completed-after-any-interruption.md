@@ -11,7 +11,7 @@ applications, Yuna's colours file, the Settings portal and websites. Each applic
 file from a template, and is told to reload where it can. ADR-0007 announces a switch to Yuna at
 its start and end, so that Yuna's cross-fade waits for the applications to repaint.
 
-The [audit of 2026-11-17](../audits/2026-11-17-architecture.md) (finding 7) found no rule for a
+The [audit of 2026-11-17](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md) (finding 7) found no rule for a
 switch cut short. A crash, a power loss or a second switch can stop it halfway, and the
 applications are left with a mix of two themes. A second review found what a naive repair misses:
 

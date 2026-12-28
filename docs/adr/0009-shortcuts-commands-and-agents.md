@@ -13,7 +13,7 @@ a game, under a shortcuts inhibitor and on the lock screen.
 Yuna and uwui each have an MCP server for agents. uwui's agents' core names the agent with the
 person's consent, and its feature that reads the interface's tree is left out of builds that ship
 (uwui's roadmap). No shell has an official MCP server; Noctalia and DankMaterialShell offer a
-command line over a socket ([survey](../survey.md#processes)).
+command line over a socket ([survey](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/survey.md#processes)).
 
 ## Decision
 

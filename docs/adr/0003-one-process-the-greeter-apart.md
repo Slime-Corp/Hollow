@@ -7,7 +7,7 @@
 
 ## Context
 
-Shells divide themselves in three ways ([survey](../survey.md#processes)):
+Shells divide themselves in three ways ([survey](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/survey.md#processes)):
 
 - **one process**: Noctalia, Quickshell's shells, ironbar, GNOME Shell (inside the compositor);
 - **one process with helpers**: Plasma, whose lock screen is a separate process watched by the
@@ -57,6 +57,6 @@ The owner chose, on 2026-11-14:
   ([`needs.md`](../needs.md)). The owner unlocks from a virtual terminal with
   `loginctl unlock-session` if `hollow` does not come back.
 - Every parser of other programs' data in `hollow` shares a process with the password fields. They
-  are bounded and fuzzed ([`AGENTS.md`](../../AGENTS.md#rules-the-code-depends-on)).
+  are bounded and fuzzed ([`AGENTS.md`](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/AGENTS.md#rules-the-code-depends-on)).
 - Yuna must lock without Hollow too, since it is complete without it. Which locker Yuna starts when
   Hollow is absent is Yuna's choice.

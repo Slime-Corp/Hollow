@@ -6,7 +6,7 @@
 ## Context
 
 Hollow has no Rust code, and its Nix shell and CI run documentation checks. Stage 1 still
-opens on the uwui deliverables named in the [plan](../PLAN.md#before-stage-1-opens) and the
+opens on the uwui deliverables named in the [plan](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/PLAN.md#before-stage-1-opens) and the
 owner's go. The exact revisions Hollow will use can be checked once those deliverables exist.
 
 [Rust 1.100](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/) adds Cargo's unused

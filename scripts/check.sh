@@ -1,31 +1,36 @@
 #!/usr/bin/env bash
-# Runs every automated check of the definition of done (AGENTS.md). CI runs this script unchanged,
-# inside the project's development shell (flake.nix), which provides every tool used here.
-# Hollow has no code yet (ADR-0002): these are the documents' checks. The Rust checks (format,
-# lints, tests, documentation, dependencies, benchmarks) join them with Stage 1's first code.
+# Runs every automated check of the definition of done (AGENTS.md), in seconds. CI runs this script
+# unchanged, inside the project's development shell (flake.nix), which provides every tool used here.
+# Hollow has no code yet: these are the documents' checks. The Rust checks (format, lints, tests,
+# documentation, dependencies, benchmarks) join them with Stage 1's first code.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 step() { printf '\n==> %s\n' "$*"; }
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 
-words() { wc -w < "$1" | tr -d ' '; }
+step "what every session reads stays short"
+lines=$(wc -l < AGENTS.md)
+[ "$lines" -le 120 ] || fail "AGENTS.md: $lines lines, more than 120: cut it"
+words=$(wc -w < docs/PLAN.md)
+[ "$words" -le 1500 ] || fail "docs/PLAN.md: $words words, more than 1,500: cut it"
 
-step "lengths of the files read at every session"
-[ "$(words AGENTS.md)" -le 1500 ] || fail "AGENTS.md has $(words AGENTS.md) words, over 1,500"
-[ "$(words docs/PLAN.md)" -le 2000 ] || fail "docs/PLAN.md has $(words docs/PLAN.md) words, over 2,000"
+# The last ADR is 0026: a decision now goes on its topic's page of rules.
+step "no ADR is added, and the index names each one"
+adrs=0
+for file in docs/adr/*; do
+    name=$(basename "$file")
+    [ "$name" = README.md ] && continue
+    adrs=$((adrs + 1))
+    grep -qF "($name)" docs/adr/README.md || fail "$file: docs/adr/README.md does not name it. No ADR is added any more: write the decision as docs/rules/README.md says"
+done
+[ "$adrs" -eq 26 ] || fail "docs/adr/ holds $adrs ADRs, not its 26: none is added nor removed. Write a decision as docs/rules/README.md says"
 
-step "every ADR is in the index, and every ADR in the index exists"
-for adr in docs/adr/[0-9][0-9][0-9][0-9]-*.md; do
-    name=$(basename "$adr")
-    [ "$name" = 0000-template.md ] && continue
-    grep -qF "($name)" docs/adr/README.md || fail "$name is missing from docs/adr/README.md"
-    grep -q '^- Status: ' "$adr" || fail "$name has no status line"
-    grep -q '^- Date: [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}$' "$adr" || fail "$name has no date line"
-done
-for name in $(grep -o '([0-9]\{4\}-[^)]*\.md)' docs/adr/README.md | tr -d '()'); do
-    [ -f "docs/adr/$name" ] || fail "docs/adr/README.md lists $name, which does not exist"
-done
+# scripts/rules.py checks the pages, but nothing could be checked while there is none.
+step "the first page of rules brings its check"
+if [ ! -e scripts/rules.py ] && [ "$(find docs/rules -type f ! -path docs/rules/README.md | wc -l)" -ne 0 ]; then
+    fail "docs/rules/ has a page and scripts/rules.py is missing: add it with its tests and run both here, as docs/rules/README.md says"
+fi
 
 step "no home or runtime paths in tracked files (the git hook refuses the other private terms)"
 if git grep -n -I -E '/home/[a-z]|/run/user/[0-9]' -- ':!scripts/check.sh'; then

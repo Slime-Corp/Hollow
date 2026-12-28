@@ -8,7 +8,7 @@
 Hollow's rules were written on 2026-11-14. On 2026-11-16 the owner's project method added
 architecture and stability to the quality bar: explicit contracts, owned state, contained
 failures, and realistic change and failure scenarios checked at each milestone. The
-[audit of 2026-11-17](../audits/2026-11-17-architecture.md) (finding 11) found four places where
+[audit of 2026-11-17](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md) (finding 11) found four places where
 Hollow's rules lag it:
 
 - **Abstractions.** `AGENTS.md` said "No abstraction without a second concrete use". The method

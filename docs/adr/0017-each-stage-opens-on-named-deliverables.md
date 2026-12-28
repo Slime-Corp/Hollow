@@ -9,7 +9,7 @@
 
 [ADR-0002](0002-uwui-and-no-code-before-its-first-stage.md) let Hollow's code start once "uwui's
 first stage" is done, and the PLAN read that as "its host loop, its executor and its layer-shell
-target". Read on 2026-11-17 ([audit](../audits/2026-11-17-architecture.md)):
+target". Read on 2026-11-17 ([audit](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md)):
 
 - uwui's first stage, in uwui's `docs/ROADMAP.md`, holds its executor but neither a layer-shell
   target, nor a session-lock target, nor a host loop that runs a foreign runtime's tasks. It ends
@@ -56,7 +56,7 @@ The owner chose, on 2026-11-17:
 
 ## Consequences
 
-- [`PLAN.md`](../PLAN.md) replaces its "Before Stage 1 opens" with these lists; the ROADMAP's
+- [`PLAN.md`](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/PLAN.md) replaces its "Before Stage 1 opens" with these lists; the ROADMAP's
   open decision on the KDL reader names SlimeEngine's Stage 6d.
 - [`needs.md`](../needs.md) gives each need the stage the other project holds it in, or none.
 - If ADR-0004's way of running the services changes, Stage 1's list changes with it.

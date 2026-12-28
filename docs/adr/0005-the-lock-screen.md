@@ -7,7 +7,7 @@
 ## Context
 
 `ext-session-lock-v1` keeps the session locked if the locking client dies; the compositor shows
-something opaque instead. Its lessons ([survey](../survey.md#lock-and-login)):
+something opaque instead. Its lessons ([survey](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/survey.md#lock-and-login)):
 
 - before it, a crash of swaylock unlocked the session (CVE-2022-26530);
 - GNOME's lock screen let its screenshot tool show the locked windows (CVE-2023-43090);

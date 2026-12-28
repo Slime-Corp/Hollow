@@ -10,7 +10,7 @@ A shell talks to NetworkManager, BlueZ, UPower, power-profiles-daemon, PipeWire,
 players (MPRIS), logind, geoclue, the Secret Service, polkit and the tray's items, and it serves
 notifications and the Settings portal's backend. Almost all of them speak D-Bus.
 
-What Rust offers ([survey](../survey.md#services)):
+What Rust offers ([survey](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/survey.md#services)):
 
 - **zbus 6** runs on any executor that implements its `Runtime` trait. It then starts no thread of
   its own. Its default runtime uses one helper thread.
@@ -22,7 +22,7 @@ What Rust offers ([survey](../survey.md#services)):
 
 Amane polls instead of subscribing: the network every second, Bluetooth every 2 seconds, the
 battery every 5, brightness and its palette every half second. It wakes 68 times a second at rest
-([`measurements.md`](../measurements.md)).
+([`measurements.md`](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/measurements.md)).
 
 ## Decision
 
