@@ -17,7 +17,7 @@ words=$(wc -w < AGENTS.md)
 words=$(wc -w < docs/PLAN.md)
 [ "$words" -le 1500 ] || fail "docs/PLAN.md: $words words, more than 1,500: cut it"
 
-# The last ADR is 0026: a decision now goes on its topic's page of rules.
+# The last ADR is 0026: a decision now goes on its topic's page of rules, or in the PLAN until there is code.
 step "no ADR is added, and the index names each one"
 adrs=0
 for file in docs/adr/*; do
