@@ -206,7 +206,8 @@ rest; a theme switch themes the owner's applications on a test profile.
 **Goal.** Hollow draws: the bar, popups, notifications, the launcher, the on-screen displays, the
 tray, the control centre and the calendar.
 
-- On uwui's layer-shell target, tested in headless sway, then in headless Yuna.
+- On uwui's layer-shell target, tested in headless sway, then in headless Yuna, where a script can act on an element by
+  its accessible name (`yuna msg call`, Yuna's M2.20).
 - Every budget of rest, memory, start, input and motion measured.
 
 **Exit.** The surfaces' budgets met on the high tier and the laptop, headless.
