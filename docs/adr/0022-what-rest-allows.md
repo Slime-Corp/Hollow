@@ -10,7 +10,7 @@ The ROADMAP's first principle and `AGENTS.md` said: "Nothing runs, polls or draw
 service is subscribed only while something shown needs it."
 [ADR-0004](0004-system-services-hollows-own-clients-on-zbus.md) followed the Wi-Fi strength only
 while the network popup is open. [ADR-0014](0014-budgets-measured-as-uwuis.md) allowed no own
-wake-up but a visible clock's tick. The [audit of 2026-11-17](../audits/2026-11-17-architecture.md)
+wake-up but a visible clock's tick. The [audit of 2026-11-17](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md)
 (finding 5) found that, read literally, this forbids the notification server, the polkit agent,
 the tray's watcher, logind's signals, the portal backends, `hollow msg`, Yuna's events, the
 clipboard's history and every timed duty. Rest had no definition that could be tested.
@@ -25,7 +25,7 @@ Read at their sources on 2026-11-17:
   every 30 s (`up-device-battery.c`).
 - A D-Bus match rule on `PropertiesChanged` filters by interface, not by which property changed.
 - GNOME's panel shows the Wi-Fi strength (`network.js`). Amane wakes 68 times a second at rest
-  ([`measurements.md`](../measurements.md)).
+  ([`measurements.md`](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/measurements.md)).
 
 ## Decision
 

@@ -6,7 +6,7 @@
 ## Context
 
 On 2026-11-14 the rivals were measured at rest in a headless sway, drawn in software, and the
-owner's Amane on the real desktop ([`measurements.md`](../measurements.md)). A bar alone takes
+owner's Amane on the real desktop ([`measurements.md`](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/measurements.md)). A bar alone takes
 26 MiB (eww) to 51 MiB (Quickshell); a whole shell takes 84 MiB (DankMaterialShell) to 276 MiB
 (Noctalia); Amane takes 86 MiB. A budget of "a third of the best rival" would allow 9 MiB or
 92 MiB depending on which rival is read: the rule needs a method. Zero own wake-ups at rest is held

@@ -8,7 +8,7 @@
 Yuna's ADR-0057 gives the Settings and Notification portals to the shell. Hollow already serves
 the Settings portal's backend ([ADR-0007](0007-themes-hollows-own-engine.md)) and the
 notification server ([ADR-0004](0004-system-services-hollows-own-clients-on-zbus.md)), but its
-plan held no Notification portal ([audit of 2026-11-17](../audits/2026-11-17-architecture.md),
+plan held no Notification portal ([audit of 2026-11-17](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md),
 finding 10).
 
 Read at their sources on 2026-11-17:

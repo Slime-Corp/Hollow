@@ -8,7 +8,7 @@
 
 [ADR-0003](0003-one-process-the-greeter-apart.md) promised that "a panic in one rebuilds that
 component", and that systemd restarts a crash of the whole process. The
-[audit of 2026-11-17](../audits/2026-11-17-architecture.md) (finding 3) found that this cannot
+[audit of 2026-11-17](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md) (finding 3) found that this cannot
 hold without conditions. Inside one process, only a Rust panic that unwinds can be caught. An
 abort cannot be caught: memory exhausted, a stack overflow, a panic while unwinding. Nor can a
 fault in native code (the GPU driver), a lost GPU device, a hung thread or a protocol error. The

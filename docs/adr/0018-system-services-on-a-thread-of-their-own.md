@@ -11,7 +11,7 @@
 on its host's loop, through zbus's `Runtime` trait, "with no tokio and no thread of zbus's". It
 asks uwui for a host loop that runs a foreign runtime's tasks with no thread of its own (uwui's
 need 1 in [`needs.md`](../needs.md#uwui)). Read on 2026-11-17
-([audit](../audits/2026-11-17-architecture.md), finding 4):
+([audit](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md), finding 4):
 
 - zbus 6.3's `Runtime` asks for `spawn` of `Send` futures, `spawn_process`, and `spawn_blocking`,
   documented as "Run `work` off the event loop": some thread exists whatever the host does. "zbus

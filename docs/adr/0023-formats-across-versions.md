@@ -9,7 +9,7 @@
 [ADR-0008](0008-configuration-in-kdl.md) keeps what Hollow remembers by itself (do not disturb,
 the last theme, the bar's state) in a state file under the XDG state folder, "versioned". On an
 error in the owner's configuration, Hollow keeps the last valid configuration. The
-[audit of 2026-11-17](../audits/2026-11-17-architecture.md) (finding 7) found no envelope, and no
+[audit of 2026-11-17](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/audits/2026-11-17-architecture.md) (finding 7) found no envelope, and no
 rule for an older Hollow after a rollback.
 
 NixOS makes rollbacks common. Take a newer Hollow that writes a newer state file, then a return

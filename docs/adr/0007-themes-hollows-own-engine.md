@@ -9,7 +9,7 @@
 The owner's theme today is six named palettes of about 26 colours, applied by a shell script to
 about 34 applications and to websites (userstyles compiled and served locally, which Stylus reads).
 Only four of those applications change at once; the others at their next start
-([survey](../survey.md#themes)).
+([survey](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/survey.md#themes)).
 
 What the field does:
 

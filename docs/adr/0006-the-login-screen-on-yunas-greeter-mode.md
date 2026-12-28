@@ -9,7 +9,7 @@ Under greetd, the login screen (the *greeter*) runs as its own user, in a compos
 greetd runs PAM and starts the session once the greeter exits. Others run their greeter in cage,
 sway or niri, as Amane does today; in their own session compositor (GDM in GNOME Shell, COSMIC in
 cosmic-comp, SDDM optionally in KWin); or in a compositor bundled with them (Noctalia)
-([survey](../survey.md#lock-and-login)). No one hands over from greeter to session without the
+([survey](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/survey.md#lock-and-login)). No one hands over from greeter to session without the
 screen flickering.
 
 The greeter cannot read the owner's home folder, so the theme and the wallpaper are copied to a

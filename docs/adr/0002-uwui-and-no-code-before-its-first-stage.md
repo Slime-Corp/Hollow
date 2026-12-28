@@ -44,4 +44,4 @@ The owner chose, on 2026-11-14:
   done.
 - What Hollow needs from uwui reaches uwui early, so that its first stage can hold it.
 - No figure of Hollow's own can be measured before then. The rivals' figures are measured now
-  ([`measurements.md`](../measurements.md)).
+  ([`measurements.md`](https://github.com/Slime-Corp/Hollow/blob/7d0a08a561a81a7a7586612592b43af261105c34/docs/measurements.md)).
