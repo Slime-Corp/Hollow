@@ -33,7 +33,8 @@ It is made for its owner first, and public, under GPL-3.0-or-later
    night light, brightness (Yuna's ADR-0107).
 3. **Games and films come first**: what Hollow shows over them is the owner's setting
    ([ADR-0010](adr/0010-over-a-fullscreen-game-or-film-a-setting.md)).
-4. **uwui comes first**: Hollow never takes priority over uwui (Yuna's ADR-0115).
+4. **uwui comes first**: Hollow never takes priority over uwui
+   ([ADR-0002](adr/0002-uwui-and-no-code-before-its-first-stage.md)).
 5. **Passwords and the owner's data are guarded**: PAM in a helper, untrusted input bounded and
    fuzzed, formats versioned.
 6. **Measured, not claimed**: every budget has its measure, whose latest figure is
@@ -100,8 +101,9 @@ Hollow's budgets are set (ADR-0014). The other programs, the versions and the do
 
 ### What may wake Hollow at rest
 
-At rest, the owner is not using Hollow and nothing that it shows changes. These alone may then wake it,
-and only while what they feed is shown ([ADR-0022](adr/0022-what-rest-allows.md)). Only the owner adds a row. With every output off,
+At rest, the owner is not using Hollow and nothing that it shows changes, but what this table changes.
+Hollow may still listen: another program's message wakes it, and is counted under its sender. Beyond
+that, these alone may wake it, and only while what they feed is shown ([ADR-0022](adr/0022-what-rest-allows.md)). Only the owner adds a row. With every output off,
 nothing in it runs: a deadline due then is met when an output comes back.
 
 | Source | When | Cadence | Measured | Removed by |
@@ -178,7 +180,8 @@ Hollow is designed; its needs are with Yuna and uwui
 ([ADR-0002](adr/0002-uwui-and-no-code-before-its-first-stage.md)). Each stage opens, with a framing
 session of its own, once the deliverables it names exist and the owner opens it
 ([ADR-0017](adr/0017-each-stage-opens-on-named-deliverables.md)); [Stage 1's](PLAN.md#what-opens-stage-1)
-come with uwui's first stage, uwui's part of Stages 2 and 3 after its 1.0 ([`needs.md`](needs.md#uwui)).
+come with uwui's first stage, the surfaces that Stages 2 and 3 need of it after its 1.0
+([`needs.md`](needs.md#uwui)).
 Each ends with an audit of the whole; what it leaves open goes to the PLAN's debt.
 
 ### Stage 1 — The core → 0.1

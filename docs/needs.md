@@ -2,7 +2,7 @@
 
 Hollow runs only on Yuna and draws with uwui. This file lists what it needs from each, and where each need stands. Each
 project writes the needs in its own documents, through its own session
-([ADR-0015](adr/0015-what-hollow-asks-of-yuna-and-uwui.md)); each keeps the numbers of the rows. *Planned* means given a
+([ADR-0015](adr/0015-what-hollow-asks-of-yuna-and-uwui.md)); Yuna's list keeps the numbers of the rows. *Planned* means given a
 stage in its plan or roadmap; *listed*, written in its list of needs without a stage of its own; *to send*, not in its
 documents yet. Each stage of Hollow opens on the needs that it names
 ([ADR-0017](adr/0017-each-stage-opens-on-named-deliverables.md)).
@@ -37,7 +37,7 @@ bounded log of events, and is told how many it missed (Yuna's ADR-0153). Every c
 | 12 | Blur behind Hollow's surfaces; which of them are never captured | The look; privacy | Planned: blur at Stage 6; never-captured surfaces at Stage 2 |
 | 13 | The layer shell and the session lock in headless Yuna, before Hollow's surfaces | Tests of Stages 2 and 3; until then, headless sway | Planned at Stage 2a, though not as a row of Hollow's: the layer shell at M2.21, its popups at M2.13, the session lock between them |
 | 14 | The lock's state on Hollow's interface, given in full at connection: locked or not, and whether its locker lives | A restarted `hollow` takes the lock over ([ADR-0016](adr/0016-recovering-a-locked-session.md)) | Planned: Stage 2b (ADR-0108) |
-| 15 | The relief of a dead locker, its replacement by a new one, reserved to Hollow's role | The lock (ADR-0016) | Planned: Stage 2b, reserved to the locker that the configuration names, Hollow by default (ADR-0108) |
+| 15 | The relief of a dead locker, its replacement by a new one, reserved to Hollow's role, where Yuna knows it | The lock (ADR-0016) | Planned: Stage 2b, reserved to the locker that the configuration names, Hollow by default (ADR-0108) |
 | 16 | logind's `Unlock`, its sender checked, unlocks the session when no locker lives | The last way back into a locked session (ADR-0016) | Planned: Stage 2b (ADR-0108) |
 | 17 | At the lock command and before sleep, Yuna holds logind's sleep delay inhibitor and blanks every output itself, before any client; the locker then takes over | One path for a lock and a relief (ADR-0016) | Planned: Stage 2b (ADR-0108) |
 | 18 | The dead-locker screen says how to unlock from a virtual terminal | Recovery (ADR-0016) | Planned: Stage 2b (ADR-0108) |
@@ -55,7 +55,7 @@ screen, never from one kept apart, so that a frozen locker counts as dead (Yuna'
 ## uwui
 
 Listed in SlimeEngine's `docs/uwui-needs.md`, *What the owner's shell and compositor ask*. **All of them come after
-uwui's 1.0**, but what the table says otherwise: the owner's order of 2026-12-24 and 2026-12-27 (SlimeEngine's ADR-0354 and
+uwui's 1.0**, but rows 6 and 11: the owner's order of 2026-12-24 and 2026-12-27 (SlimeEngine's ADR-0354 and
 ADR-0399). Row 1, a host loop that would run the services, was withdrawn
 ([ADR-0018](adr/0018-system-services-on-a-thread-of-their-own.md)).
 
@@ -70,6 +70,6 @@ ADR-0399). Row 1, a host loop that would run the services, was withdrawn
 | 8 | A layer-shell surface as a target | The bar and panels | 2 | Planned: after the 1.0 |
 | 9 | A session-lock surface as a target, one per output; it binds `xdg_wm_base` and answers Yuna's ping when it reads the connection's events | The lock screen; a frozen one found by Yuna ([ADR-0019](adr/0019-the-lock-screen-answers-yunas-ping.md)) | 3 | Planned: after the 1.0, the ping included |
 | 10 | A blank layer surface per output that only clears and presents, the baseline of the own cost | Memory ([ADR-0014](adr/0014-budgets-measured-as-uwuis.md)) | 2 | Listed |
-| 11 | A secret text field: its value kept out of undo, the accessibility tree and agents' reading (shown as a protected field), the clipboard and input methods; its memory cleared after use and kept out of core dumps | The lock screen's and the polkit prompt's passwords ([`AGENTS.md`](../AGENTS.md#never)); any application of uwui's needs it too | 3 | Partly built: masked, out of undo, the clipboard and agents' reading; input methods told on Wayland that it is a secret. Left: its memory cleared after use, by a type decided and not built (SlimeEngine's ADR-0403), and kept out of core dumps |
+| 11 | A secret text field: its value kept out of undo, the accessibility tree and agents' reading (shown as a protected field), the clipboard and input methods; its memory cleared after use and kept out of core dumps | The lock screen's and the polkit prompt's passwords ([`AGENTS.md`](../AGENTS.md#never)); any application of uwui's needs it too | 3 | Partly built: masked, out of undo, the clipboard and agents' reading; input methods told on Wayland that it is a secret. Left, at uwui's Stage 3, before its 1.0: its memory cleared after use and kept out of core dumps |
 
 What Stage 1 also takes from uwui, already in uwui's plan, is in the [PLAN](PLAN.md#what-opens-stage-1).
