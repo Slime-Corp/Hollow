@@ -58,7 +58,12 @@ contracts.
 
 ## Decided since the ADRs
 
-Nothing yet. A decision taken before there is code is written here, with why and what was refused.
+A decision taken before there is code is written here, with why and what was refused.
+
+- **The assistant's surfaces on the desktop are Hollow's** (owner, 2026-12-26): its bar, its marks over a window and its
+  questions. The models, the conversation and the memory are Pluto's, the owner's client for AI agents; what an agent may
+  see and touch is held by Yuna. It is built once Yuna is the owner's desktop and Hollow draws its surfaces (Pluto's
+  ADR-0120, which has the reasons).
 
 ## Debt
 
@@ -84,7 +89,7 @@ Each item with what pays it.
 
 ## Ideas
 
-- **Room for an assistant**, whose surfaces on the desktop are Hollow's by the owner's decision of 2026-12-26: its bar, its marks over a window, the leaves
-  given to it and the questions before an act ([#2](https://github.com/Slime-Corp/Hollow/issues/2)). Nothing is asked yet.
+- **Room for that assistant** in Hollow's plans: what each surface would do is in
+  [#2](https://github.com/Slime-Corp/Hollow/issues/2). Nothing is asked yet.
 - **The theme engine early**: it needs nothing from uwui and could replace Amane's theme scripts as its first real use.
   The owner preferred to wait ([ADR-0002](adr/0002-uwui-and-no-code-before-its-first-stage.md)).
