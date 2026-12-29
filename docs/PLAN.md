@@ -11,8 +11,8 @@ meanwhile. A stage whose list is met is never opened by that alone: the owner op
 ([ADR-0017](adr/0017-each-stage-opens-on-named-deliverables.md)). It then begins with a framing session of its own, which
 writes its milestones here.
 
-To send to Yuna's session, through the owner, who approved them on 2026-11-18: rows 19 to 22 of
-[`needs.md`](needs.md#yuna) and the precision of its row 8. Yuna's list did not hold them on 2026-12-28.
+Yuna's answer is awaited on rows 19 to 22 of [`needs.md`](needs.md#yuna) and the precision of its row 8, which its list
+holds since 2026-12-29.
 
 ## What opens Stage 1
 
